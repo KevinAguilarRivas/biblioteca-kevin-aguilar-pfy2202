@@ -1,0 +1,153 @@
+{
+  "name": "biblioteca-kevin-aguilar-pfy2202",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": ".",
+  "dependencies": {
+    "@apollo/client": "^3.14.1",
+    "@reduxjs/toolkit": "^2.5.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^13.5.0",
+    "graphql": "^16.11.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.18.5",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=./jest.env.js",
+    "test:coverage": "npm test -- --coverage --watchAll=false",
+    "lint": "eslint src cypress cypress.config.js jest.env.js --max-warnings 0",
+    "lint:fix": "npm run lint -- --fix",
+    "start:e2e": "cross-env BROWSER=none react-scripts -r @cypress/instrument-cra start",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run --browser chrome",
+    "test:e2e": "start-server-and-test start:e2e http://localhost:3000 cypress:run",
+    "coverage:e2e": "nyc report --reporter=text-summary",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "capturas": "cypress run --browser chrome --spec cypress/capturas/capturas.cy.js --config specPattern=cypress/capturas/*.cy.js,screenshotsFolder=docs/capturas,trashAssetsBeforeRuns=false"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ],
+    "rules": {
+      "eqeqeq": "error",
+      "no-console": [
+        "warn",
+        {
+          "allow": [
+            "error"
+          ]
+        }
+      ],
+      "no-unused-vars": "error",
+      "no-var": "error",
+      "prefer-const": "error",
+      "quotes": [
+        "error",
+        "single",
+        {
+          "avoidEscape": true
+        }
+      ],
+      "semi": [
+        "error",
+        "always"
+      ]
+    },
+    "overrides": [
+      {
+        "files": [
+          "cypress/**/*.js"
+        ],
+        "env": {
+          "mocha": true
+        },
+        "globals": {
+          "cy": "readonly",
+          "Cypress": "readonly",
+          "expect": "readonly"
+        }
+      }
+    ]
+  },
+  "jest": {
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/test-utils/**",
+      "!src/index.js",
+      "!src/mocks/browser.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 70,
+        "branches": 70,
+        "functions": 70,
+        "lines": 70
+      }
+    },
+    "moduleNameMapper": {
+      "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js",
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
+    },
+    "transformIgnorePatterns": [
+      "[/\\\\]node_modules[/\\\\](?!(rettime|until-async|@open-draft)[/\\\\])"
+    ]
+  },
+  "nyc": {
+    "report-dir": "coverage-e2e",
+    "reporter": [
+      "text",
+      "html",
+      "json-summary"
+    ],
+    "include": [
+      "src/**/*.js"
+    ],
+    "exclude": [
+      "src/**/*.test.js",
+      "src/test-utils/**",
+      "src/setupTests.js",
+      "src/mocks/server.js"
+    ],
+    "all": true
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@cypress/code-coverage": "^4.1.3",
+    "@cypress/instrument-cra": "^1.4.0",
+    "autoprefixer": "^10.6.2",
+    "cross-env": "^10.1.0",
+    "cypress": "^16.5.1",
+    "gh-pages": "^6.3.0",
+    "msw": "^2.0.0",
+    "nyc": "^17.1.0",
+    "postcss": "^8.5.32",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "^3.4.19"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}
